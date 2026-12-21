@@ -38,7 +38,7 @@ function showSlots(){
   $('slots').replaceChildren(...cells.map((v,i)=>{
     const span=document.createElement('span'),b=document.createElement('b');
     if(v>0){span.className='occupied';span.style.setProperty('--towerColor',towers[v].color)}
-    b.textContent=labels[i];b.style.color=['#b8c5b9','#91ef94','#ffb580','#85dcff'][v]||'#ffd78b';
+    b.textContent=labels[i];span.dataset.type=v;
     span.append(b,v<0?'定位中':towers[v].name);return span;
   }));
 }
@@ -162,7 +162,7 @@ async function prepare(){
   try{
     const load=name=>decodeSurface(packedArt[name]).catch(()=>decodeSurface(name+'.png'));
     [art,map]=await Promise.all([load('sprites'),load('forest')]);
-    document.body.style.setProperty('--backdrop','url("'+packedArt.forest+'")');
+    paintFoe();
     paintDeck();
     draw(performance.now());
     $('loading').hidden=true;document.body.classList.remove('loading');
@@ -183,6 +183,11 @@ function sprite(c,i,x,y,size,sy=size){
   const [x0,y0,w,h]=bounds[i],sx=art.width/1536,sy0=art.height/1024;
   const width=size*w/h;
   c.drawImage(art,x0*sx,y0*sy0,w*sx,h*sy0,x-width/2,y-sy/2,width,sy);
+}
+function paintFoe(){
+  const c=$('foe').getContext('2d');
+  c.clearRect(0,0,100,100);
+  sprite(c,3+wave,50,50,88);
 }
 function paintDeck(){
   buttons.forEach((b,i)=>{
@@ -312,9 +317,11 @@ function replaceTower(i,k){
 function update(){
   const active=!!battle&&!battle.done,done=!!battle&&battle.done;
   document.body.classList.toggle('running',active);
+  document.body.classList.toggle('ended',done);
+  if(ready)paintFoe();
   $('liveControls').hidden=!live;$('deck').hidden=live||done;
   $('resetBuild').hidden=live||done;
-  $('prep').textContent=live?'实体布阵':active?'战中布阵':'部署防线';
+  $('prep').textContent=live?'实体布阵':active?'调整阵型':'布置防线';
   $('prep').parentElement.hidden=done;
   $('tip').hidden=done;
   $('fight').hidden=!active;$('finish').hidden=!done;
@@ -328,14 +335,15 @@ function update(){
   document.body.classList.toggle('scanning',live&&first&&!battle);
   document.body.classList.toggle('liveGame',live);
   $('scan').disabled=!ready;
-  $('source').textContent=live?'实时识别 · '+tracker.values.filter(v=>v>0).length+' / 5 座塔':'触屏布阵 · 同类塔可重复';
-  $('tip').textContent=live?(first?'对准四个角标，等待五孔锁定。':'纸上换塔，战场实时同步。'):selected?'已选'+towers[selected].name+'，可连放，再点同种塔拆除。':'选择塔种，再点地图建塔。同种可重复。';
+  $('source').textContent='已部署 '+(live&&first?0:build.filter(Boolean).length)+' / 5 座塔';
+  $('tip').textContent=live?(first?'让地图的四个角标都进入镜头':'移动纸上塔牌，实时调整阵型'):selected?'已选'+towers[selected].name+' · 点同类塔可拆除':'点选塔牌，再轻点地图上的塔位';
   $('resetBuild').textContent=build.some(Boolean)?'清空':'推荐阵型';
   buttons.forEach((b,i)=>{
     b.querySelector('i').textContent='×'+build.filter(x=>x===i+1).length;
     b.setAttribute('aria-pressed',String(selected===i+1));
   });
   if(active){
+    $('pause').classList.toggle('paused',paused);
     $('waveTitle').textContent=paused?'已暂停':waves[wave].name;
     $('speed').textContent=speed+'× 速度';$('pause').textContent=paused?'继续':'暂停';$('retry').hidden=!paused;
   }

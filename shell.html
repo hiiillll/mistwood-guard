@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b211f"><title>雾林守卫 · 实时纸上塔防</title>
+<meta name="theme-color" content="#88cfee"><title>雾林守卫 · 实时纸上塔防</title>
 <style>/*BUNDLE_CSS*/</style></head>
 <body class="loading">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -9,23 +9,35 @@
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
 <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 10l5 5m0-5-5 5"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3m0 1c6-6 11 5 17-1l-3 6 3 6C14 20 10 9 4 15Z" fill="currentColor"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 22Q-3 12 2 5q5-5 10 1 5-6 10-1 5 7-10 17Z" stroke="#781f28" fill="#fa5244"/><path d="M5 9q0-3 3-3" stroke="#ffd4b5" stroke-width="2.5"/></symbol>
+<symbol id="sword" viewBox="0 0 24 24"><path d="m3 21 6-6m-5-2 7 7M6.8 15.7 17 3l5-1-1 5L9 17.8Z" stroke="currentColor" stroke-width="2.2"/><path d="M14 6 9 10M18 10l-3 4" stroke="#fff1ae"/></symbol>
+<symbol id="leaf" viewBox="0 0 32 32"><path d="M4 27Q3 7 27 3q4 22-20 23Z" fill="#81ab3f" stroke="#48672e"/><path d="M2 30 22 11M10 22l1-7m2 4 7-1" stroke="#436029"/></symbol>
+<symbol id="flipCam" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 0 1 15-3l2 3m0-6v6h-6m5 4a8.5 8.5 0 0 1-15 3l-2-3m0 6v-6h6"/></symbol>
+<symbol id="badge" viewBox="0 0 64 72">
+<defs><linearGradient id="metal" x2=".35" y2="1"><stop stop-color="#fff6ad"/><stop offset=".45" stop-color="#f2ac36"/><stop offset=".75" stop-color="#ffe591"/><stop offset="1" stop-color="#cc6a1b"/></linearGradient></defs>
+<path d="M32 3Q44 11 61 10L58 41Q55 55 32 69 9 56 6 41L3 10Q20 11 32 3Z" fill="url(#metal)" stroke="#60371b" stroke-width="3"/>
+<path d="M32 10Q44 16 54 16L52 39Q51 49 32 61 14 49 12 39L10 16Q23 15 32 10Z" fill="#237465" stroke="#874a1a" stroke-width="2"/><path d="M32 12V59Q15 48 13 39L11 17Q23 16 32 12" fill="#309774"/>
+<path d="M32 15 43 30 38 29 47 40 40 38 49 48 35 45 35 53 29 53 29 45 15 48 24 38 17 40 26 29 21 30Z" stroke="#285337" fill="url(#metal)"/><path d="M32 1 34 6 39 8 34 10 32 15 30 10 25 8 30 6Z" stroke="#864117" fill="#fffad6"/></symbol>
 </svg>
+<div class="landscape" aria-hidden="true"><!--VISTA--></div>
 
 <main>
-<header><h1>雾林守卫</h1><div class="rule"></div><span id="region">河谷隘口</span>
+<header><svg class="badge" aria-hidden="true"><use href="#badge"/></svg><div class="brand"><h1>雾林守卫</h1><span id="region">河谷隘口</span></div>
 <div class="tools"><button id="audio" aria-label="关闭声音"><svg><use href="#sound"/></svg></button><button id="help" aria-label="玩法说明"><svg><use href="#book"/></svg></button></div>
 </header>
 <div class="layout">
 <section class="field">
-<canvas width="1485" height="1050" id="board" aria-label="防守地图，A 至 E 五处塔位"></canvas>
+<div class="glass"><canvas width="1485" height="1050" id="board" aria-label="防守地图，A 至 E 五处塔位"></canvas>
 <div id="flash"></div>
 <div id="loading" role="status"><strong id="loadText">正在准备河谷与守卫…</strong><button class="gold" id="reload" hidden>重新载入</button></div>
-<div class="hud"><span class="camp"><b>♥</b> <strong id="life">5 / 5</strong></span><span id="wave">第 1 / 3 波</span></div>
-<div id="message" hidden></div>
+<div class="hud"><span class="camp"><svg><use href="#heart"/></svg> <strong id="life">5 / 5</strong></span><span><svg><use href="#flag"/></svg><strong id="wave">第 1 / 3 波</strong></span></div>
+<div id="message" role="status" hidden></div></div>
+<i class="stud"></i><i class="stud"></i><i class="stud"></i><i class="stud"></i>
 </section>
 <section class="panel">
-<div class="heading"><h2 id="prep">部署防线</h2><button id="resetBuild" class="minor">清空</button></div>
-<p id="tip">选择塔种，再点地图建塔。同种可重复。</p>
+<div class="heading"><svg><use href="#leaf"/></svg><h2 id="prep">部署防线</h2><span class="line"></span><button id="resetBuild" class="minor">清空</button></div>
+
 <div id="deck">
 <button class="unit" data-type="1"><canvas width="192" height="192"></canvas><span>风弩塔<small>快速点射</small></span><i>1</i></button>
 <button class="unit" data-type="2"><canvas width="192" height="192"></canvas><span>火炮塔<small>爆炸群伤</small></span><i>1</i></button>
@@ -33,27 +45,27 @@
 </div>
 <div id="liveControls" hidden>
 <div id="tracker"><div id="monitor"><video id="video" playsinline autoplay muted></video></div>
-<div class="liveinfo"><b id="signal" role="status">正在启动…</b><button id="flip" class="minor">切换镜头</button></div></div>
+<div class="liveinfo"><b id="signal" role="status">正在启动…</b><button id="flip" class="minor"><svg><use href="#flipCam"/></svg>切换镜头</button></div></div>
 <div id="slots"></div>
 </div>
-<div class="actions">
+<p id="tip"></p><div class="actions primary">
 <button class="camera" id="scan" disabled><svg><use href="#cam"/></svg><span>实时识别</span></button>
-<button class="gold" id="begin" disabled><svg><use href="#play"/></svg><span>开始防守</span></button>
+<button class="gold" id="begin" disabled><svg><use href="#sword"/></svg><span>开始防守</span></button>
 </div>
-<div id="fight" hidden><div class="heading"><strong id="waveTitle"></strong><span id="count"></span></div>
+<div id="fight" hidden><div class="heading"><canvas id="foe" width="100" height="100"></canvas><strong id="waveTitle"></strong><span id="count"></span></div>
 <div class="progress"><div id="bar"></div></div>
 <div class="actions"><button class="camera" id="speed">1× 速度</button><button class="gold" id="pause">暂停</button></div>
 <button class="minor" id="retry" hidden>重新挑战本波</button></div>
-<div id="finish" hidden><h2 id="outcome"></h2><p id="record"></p><button class="gold" id="reset">再守一次</button></div>
+<div id="finish" hidden><svg class="victory"><use href="#badge"/></svg><h2 id="outcome"></h2><p id="record"></p><button class="gold" id="reset">再守一次</button></div>
 </section></div>
-<footer><span id="source">触屏布阵　·　五个塔位可自由组合</span><a href="kit.pdf?v=2" target="_blank" rel="noopener">下载地图与塔牌</a></footer>
+<footer><span id="source"></span><a href="kit.pdf?v=2" target="_blank" rel="noopener">地图与塔牌 ↓</a></footer>
 </main>
 <dialog id="modal" aria-label="玩法说明"><div class="inner">
 <button class="close" id="close" aria-label="关闭">×</button>
 <h2>守住河谷隘口</h2>
 <p>雾怪从左侧传送门出发。守完三波，城堡生命大于零就能获胜。普通雾怪扣 1 点，雾王扣 3 点。</p>
 <h3>摄像头实时布阵</h3>
-<p>按原尺寸打印三页。挖开地图内框，粘好底板，裁下塔牌。用支架固定手机，横屏、正对纸面，四个黑色角标都要入镜。</p>
+<p>按原尺寸打印三页。挖开地图内框，粘好底板，裁下塔牌。用支架固定手机，正对纸面，四个黑色角标都要入镜。</p>
 <p>点「实时识别」并允许使用相机。五个位置独立识别，每个孔放一枚，五枚可以完全相同。换牌即时换塔，露出底板十字会拆塔。遮挡或移出画面会保留上次阵型。五孔锁定后，塔牌会自动变成地图上的防御塔。摄像头在小窗持续识别。</p>
 <p>画面只在本机处理。点「关闭镜头」保留阵型并停止摄像。若无法开启，请用 Safari 直接打开网页并允许相机权限。</p>
 <h3>触屏布阵</h3>
