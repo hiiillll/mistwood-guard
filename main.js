@@ -28,6 +28,8 @@ function shape(c,p,f,s,d){
 // Rear camera sessions are only opened by the user. No network transmission of camera frames.
 const video=$('video'),buffer=document.createElement('canvas'),bc=buffer.getContext('2d',{willReadFrequently:true});
 let live=false,feed=null,worker=null,tracker=new BoardTracker(),sequence=0,busy=false,back=true,captureAt=0,first=true;
+const sheetView=new PaperView();
+let onPaper=false;
 let timer=0,streamReady=false,awaitingStart=0;
 function notice(text,duration=2200){
   clearTimeout(timer);$('message').textContent=text;$('message').hidden=!text;
@@ -54,6 +56,7 @@ function accept(result,serial){
   busy=false;
   const now=performance.now();
   if(now-captureAt>900)return;
+  if(onPaper&& (result||!sheetView.place||now-sheetView.at>210))sheetView.capture(buffer,result,now);
   const changed=tracker.push(result,now);
   if(changed.length){
     if(first){
@@ -72,14 +75,14 @@ function accept(result,serial){
   signal(now);
 }
 function stopFeed(){
-  ++sequence;
+  ++sequence;sheetView.reset();
   if(feed)for(const track of feed.getTracks())track.stop();
   feed=null;busy=false;streamReady=false;video.srcObject=null;
   if(worker)worker.terminate();worker=null;
   buffer.width=buffer.height=1;
 }
 function leave(){
-  stopFeed();live=false;selected=0;
+  stopFeed();live=false;onPaper=false;selected=0;
   update();
 }
 function failCamera(e){
@@ -121,7 +124,7 @@ function scanFrame(now){
   }
   awaitingStart=now;
   if(busy&&now-captureAt>1700){worker?.terminate();worker=null;busy=false}
-  if(busy||now-captureAt<(worker?100:160))return;
+  if(busy||now-captureAt<(worker?(onPaper?56:100):(onPaper?100:160)))return;
   const factor=Math.min(1,960/Math.max(video.videoWidth,video.videoHeight));
   const w=Math.round(video.videoWidth*factor),h=Math.round(video.videoHeight*factor);
   if(w!==buffer.width||h!==buffer.height){buffer.width=w;buffer.height=h;tracker.pose=null;tracker.votes.fill(0)}
@@ -134,6 +137,11 @@ function scanFrame(now){
     else accept(readPhoto(frame),sequence);
   }catch{busy=false;worker?.terminate();worker=null}
 }
+$('mode').onclick=()=>{
+  unlock();
+  onPaper=!onPaper;sheetView.reset();$('message').hidden=true;
+  if(!live){back=true;connect()}else update();
+};
 $('scan').onclick=()=>{unlock();if(live)leave();else connect()};
 $('flip').onclick=()=>{back=!back;connect()};
 $('monitor').onclick=()=>{if(video.paused)video.play().catch(()=>connect());};
@@ -211,7 +219,7 @@ function eventFX(type,p,q,k){
   }else if(type==='kill'){effects.push({p,q:p,k:0,age:0,dur:.32});beep(440,.08,.012)}
   else{beep(195,.3,.04,'sawtooth',70);$('flash').animate([{boxShadow:'inset 0 0 32px 9px #ff4d28'},{boxShadow:'inset 0 0 0 transparent'}],350)}
 }
-function monster(e){
+function monster(e,view){
   const c=ctx,b=e.boss,fox=wave===1&&!b;
   const [sx,sy]=e.pos;
   const turn=e.s<73||e.s>329||(e.s>=153&&e.s<=249);
@@ -220,7 +228,12 @@ function monster(e){
   const size=b?39:fox?23:24;
   const feet=sy+(turn?lane:0)+5;
   const centerX=sx+(turn?0:lane);
-  c.save();c.translate(centerX,feet);c.lineJoin='round';
+  c.save();
+  if(view){
+    const z=view.size(sx,sy);
+    c.translate(...view.place(centerX,sy+(turn?lane:0)));c.scale(z,z);c.translate(0,5);
+  }else c.translate(centerX,feet);
+  c.lineJoin='round';
   oval(c,0,0,size*.39,size*.12,'#1d0e3080');
   if(e.slow>0){
     oval(c,0,-.5,size*.43,size*.16,'#8beefb80','#b1ffff',1);
@@ -243,10 +256,14 @@ function draw(time){
   c.setTransform(1,0,0,1,0,0);
   c.globalAlpha=1;c.globalCompositeOperation='source-over';
   c.clearRect(0,0,canvas.width,canvas.height);
-  c.drawImage(map,0,0,canvas.width,canvas.height);
+  const view=live&&onPaper?sheetView:null;
+  if(!view)c.drawImage(map,0,0,canvas.width,canvas.height);
   c.setTransform(canvas.width/297,0,0,canvas.height/210,0,0);
   c.lineCap='round';c.lineJoin='round';
-  {
+  if(view){
+    if(!view.render(c,video,time,first))return;
+    for(let i=0;i<5;i++)view.base(c,...sites[i],build[i]);
+  }else{
     for(let i=0;i<33;i++){
       const u=i*11.654;
       oval(c,14+(i*73)%267+Math.sin(t+u)*3,10+(i*41)%188+Math.cos(t*.9+u)*3,.58,.58,'rgba(255,250,168,'+(.46+.39*Math.sin(t*1.7+u))+')');
@@ -262,7 +279,11 @@ function draw(time){
   }
   for(let i=0;i<5;i++){
     const [x,y]=sites[i],k=build[i],unseen=live&&first&&!battle;
-    c.save();c.translate(x,y);
+    c.save();
+    if(view){
+      const z=view.size(x,y);
+      c.translate(...view.place(x,y));c.scale(z,z);
+    }else c.translate(x,y);
     if(k&&!unseen){
       const a=Math.max(0,Math.min(1,(time-birth[i])/390));
       if(a<1)oval(c,0,6,6+a*17,3+a*7,null,'rgba(255,252,182,'+(1-a)+')',2.2);
@@ -272,21 +293,23 @@ function draw(time){
       oval(c,0,3,11,8,null,'#ffe7ac8c',.4);
       shape(c,[[-4,3],[4,3]],null,'#ffe6ad',1.5);shape(c,[[0,-1],[0,7]],null,'#ffe6ad',1.5);
     }
-    if(!battle){
+    if(!battle&&!view){
       oval(c,-15,-9,5.8,5.8,ink,'#ffdc8d',.6);
       c.font='bold 7.6px system-ui';c.textAlign='center';c.fillStyle=paper;c.fillText(labels[i],-15,-6.3);
     }
     c.restore()
   }
   if(battle){
-    for(const e of battle.creeps)monster(e);
+    for(const e of battle.creeps)monster(e,view);
   }else if(!(live&&first)){
     // A sentry in the portal previews the first enemy type of the upcoming wave.
-    sprite(c,wave===1?4:3,24,58+Math.sin(t*3)*1.2,19);
+    const [px,py]=view?view.place(24,58):[24,58];
+    sprite(c,wave===1?4:3,px,py+Math.sin(t*3)*1.2,19*(view?view.size(24,58):1));
   }
   for(let fx of effects){
     const {p,q,k}=fx,a=fx.age/fx.dur,clr=['#fff9bb','#ffed79','#ff7e34','#73deff'][k];
-    const start=[p[0],p[1]-8],end=q;
+    const start=view?view.place(...p):p.slice(),end=view?view.place(...q):q;
+    start[1]-=8*(view?view.size(...p):1);
     c.globalAlpha=Math.max(0,1-a*a);
     if(k){
       const u=Math.min(1,a*2.7),v=Math.max(0,u-(k===1?.38:.2));
@@ -297,7 +320,7 @@ function draw(time){
       oval(c,...tip,(k===1?1.35:2.5),(k===1?1.35:2.5),k===2?'#542718':paper,clr,.6)
     }
     if(k!==1&&(!k||a>.28)){
-      const r=(k===0?10:k===2?24:19 )*(k?(a-.28)/.72:a);
+      const r=(k===0?10:k===2?24:19 )*(k?(a-.28)/.72:a)*(view?view.size(...q):1);
       oval(c,...end,r,r,k===0?null:clr+'4f',clr,1);
       for(let j=0;j<7;j++)oval(c,end[0]+Math.sin(j*TAU/7)*r,end[1]+Math.cos(j*TAU/7)*r,1.16,1.16,'#fffbd0');
     }
@@ -318,10 +341,18 @@ function update(){
   const active=!!battle&&!battle.done,done=!!battle&&battle.done;
   document.body.classList.toggle('running',active);
   document.body.classList.toggle('ended',done);
+  document.body.classList.toggle('paperMode',onPaper);
+  const mode=$('mode');
+  const container=active?$('battleMode'):$('viewMode');
+  if(mode.parentElement!==container)container.append(mode);
+  mode.disabled=!ready;
+  mode.setAttribute('aria-pressed',String(onPaper));
+  mode.querySelector('span').textContent=onPaper?'童话战场':'纸上实景';
+  $('recenter').hidden=!onPaper||(!first&&sheetView.valid(performance.now()));
   if(ready)paintFoe();
   $('liveControls').hidden=!live;$('deck').hidden=live||done;
   $('resetBuild').hidden=live||done;
-  $('prep').textContent=live?'实体布阵':active?'调整阵型':'布置防线';
+  $('prep').textContent=onPaper?'纸上实景':live?'实体布阵':active?'调整阵型':'布置防线';
   $('prep').parentElement.hidden=done;
   $('tip').hidden=done;
   $('fight').hidden=!active;$('finish').hidden=!done;
@@ -336,7 +367,7 @@ function update(){
   document.body.classList.toggle('liveGame',live);
   $('scan').disabled=!ready;
   $('source').textContent='已部署 '+(live&&first?0:build.filter(Boolean).length)+' / 5 座塔';
-  $('tip').textContent=live?(first?'让地图的四个角标都进入镜头':'移动纸上塔牌，实时调整阵型'):selected?'已选'+towers[selected].name+' · 点同类塔可拆除':'点选塔牌，再轻点地图上的塔位';
+  $('tip').textContent=live?(first?'让地图的四个角标都进入镜头':onPaper?'保持四角入镜，移动塔牌即可换塔':'移动纸上塔牌，实时调整阵型'):selected?'已选'+towers[selected].name+' · 点同类塔可拆除':'点选塔牌，再轻点地图上的塔位';
   $('resetBuild').textContent=build.some(Boolean)?'清空':'推荐阵型';
   buttons.forEach((b,i)=>{
     b.querySelector('i').textContent='×'+build.filter(x=>x===i+1).length;
@@ -403,7 +434,14 @@ let last=0;
 function frame(time){
   scanFrame(time);
   const dt=Math.min(.08,(time-last)/1000);last=time;
-  if(battle&&!battle.done&&!paused&&!$('modal').open){
+  const locating=onPaper&&(first||!sheetView.valid(time));
+  if(onPaper){
+    $('recenter').hidden=!locating;
+    const prompt=battle&&!battle.done?'战斗暂缓 · 请拍全四角':!streamReady?'等待相机开启':first&&sheetView.valid(time)?'正在确认五个塔位':'请拍全地图四个角标';
+    if(locating&&$('recenter').textContent!==prompt)$('recenter').textContent=prompt;
+    $('begin').disabled=locating||!ready||!build.some(Boolean);
+  }
+  if(battle&&!battle.done&&!paused&&!locating&&!$('modal').open){
     accumulator+=dt*speed;
     while(accumulator>=1/60&&!battle.done){
       battle.step(1/60,eventFX);accumulator-=1/60;spriteTime+=1/60;

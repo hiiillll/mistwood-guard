@@ -102,7 +102,7 @@ dialog{width:min(460px,94vw);max-height:90svh;padding:0}
 .running .unit canvas{width:60px}
 .running .unit small,.running .unit i{display:none}
 .running #video{height:75px}
-@media(max-width:950px) and (orientation:portrait),(max-width:699px){
+@media(max-width:950px) and (orientation:portrait),(max-width:640px){
 body{padding-inline:10px}main{width:min(100%,610px)}header{gap:5px;padding:0 6px 10px}
 .badge{width:48px;height:55px}.brand{display:block;text-align:center}
 h1{font-size:clamp(29px,8.3vw,41px);letter-spacing:.07em}
@@ -141,7 +141,7 @@ footer{margin-top:15px}#video{height:85px}
 .panel{padding:11px 12px 15px}#region,footer{display:none}
 #slots span{font-size:.71rem}.heading h2{font-size:1.1rem}#tip{margin:7px 0}
 }
-@media(min-width:700px) and (orientation:landscape) and (max-height:630px){
+@media(min-width:641px) and (orientation:landscape) and (max-height:630px){
 body{padding-block:7px}main{width:min(100%,calc(141svh + 133px))}header{gap:6px;padding:0 5px 8px}
 .badge{height:38px;width:35px}h1{font-size:28px}#region{font-size:.78rem}.tools button{width:33px;height:33px;border-radius:10px}.tools svg{width:19px}
 .layout{grid-template-columns:minmax(0,1fr) 260px;gap:13px}.field{padding:5px;border-radius:19px}.glass{border-radius:11px}
@@ -152,7 +152,7 @@ body{padding-block:7px}main{width:min(100%,calc(141svh + 133px))}header{gap:6px;
 footer{display:none}#video,.running #video{height:65px}#signal{font-size:.8rem}#slots span{font-size:.69rem;padding:2px 0}#slots,#tracker{gap:4px;margin-top:6px}#tracker{gap:10px}
 .running .unit canvas{width:43px}.running .unit{font-size:.8rem}.running .primary{margin-top:8px}.running #scan{min-height:30px;font-size:.8rem}#fight{margin-top:6px}#foe{width:27px;height:27px}.progress{height:8px;margin:3px 0 7px}#retry{margin-top:7px}
 }
-@media(min-width:700px) and (orientation:landscape) and (max-height:360px){
+@media(min-width:641px) and (orientation:landscape) and (max-height:360px){
 main{width:min(100%,calc(141svh + 199px))}header{padding-bottom:6px}.running header{display:none}#tip{display:none}.primary{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.reveal #board{animation:none}}
@@ -161,6 +161,36 @@ main{width:min(100%,calc(141svh + 199px))}header{padding-bottom:6px}.running hea
 @media (orientation:portrait) and (max-height:745px){footer{display:none}}
 @media (orientation:portrait) and (max-height:700px){#video{height:72px}.running #video{height:65px}}
 @supports not (paint-order:stroke fill){h1{-webkit-text-stroke:0;text-shadow:0 2px #603316,0 -2px #603316,2px 0 #603316,-2px 0 #603316}}
+
+
+#mode{display:flex;min-height:33px;color:#fffde5;font-size:.84rem;background:linear-gradient(#388f80,#236252);border:1.5px solid #2f492a;border-radius:11px;box-shadow:inset 0 1px #98d9a5,0 2px 0 #293d27;text-shadow:0 1px #194638;gap:4px;padding:4px 9px;font-weight:800;white-space:nowrap}
+#mode svg{height:17px;width:17px}#mode[aria-pressed=true]{background:linear-gradient(#4d8acf,#2e6396);border-color:#2c4367}
+#viewMode{margin-right:6px}
+#battleMode:empty{display:none}
+#battleMode #mode{width:100%}
+#recenter{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#201d12dd;border:1px solid #edbe72;color:#fff5c2;font-size:.88rem;padding:6px 12px;border-radius:12px;pointer-events:none}
+.paperMode.scanning #board{filter:none}
+.paperMode.reveal #board{animation:none}
+.paperMode #monitor{border-color:#447456}
+.running #battleMode,.running #scan{flex:1}
+.running.liveGame .primary,.running:not(.liveGame) .primary{position:static;margin-top:9px}
+.running.liveGame #scan,.running:not(.liveGame) #scan{width:auto;min-height:33px;padding:4px;box-shadow:inset 0 1px #ffefb7,0 2px #5c341d;background:var(--wood);color:#fffbe2;text-shadow:0 1px #733916;border:1.5px solid #69351e}
+.running.liveGame #scan svg{display:inline}
+.running.liveGame .liveinfo{padding-top:0}
+.running.liveGame #video{height:55px}
+.running.liveGame #slots{margin-top:6px}
+.running .actions #mode{font-size:.85rem}
+@media(max-height:630px) and (orientation:landscape) and (min-width:641px){
+#mode{padding:4px 6px;min-height:28px;font-size:.76rem}#mode svg{width:14px;height:14px}#viewMode{margin-right:2px}.heading{gap:3px}.heading h2{font-size:1rem}
+.running .actions #mode,.running.liveGame #scan,.running:not(.liveGame) #scan{font-size:.78rem;min-height:31px}
+.running.liveGame #video{height:48px}
+}
+@media(max-width:350px){#mode{font-size:.75rem;padding:4px 6px}#mode svg,.heading>svg{display:none}}
+
+
+.paperMode .hud{left:13%;top:3%;font-size:clamp(10px,3vw,14px)}
+@media(orientation:landscape) and (max-height:630px){.paperMode .hud{font-size:11px}}
+@media(max-width:360px){.paperMode .hud span{padding-right:5px}}
 </style></head>
 <body class="loading">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -218,14 +248,14 @@ main{width:min(100%,calc(141svh + 199px))}header{padding-bottom:6px}.running hea
 <div class="layout">
 <section class="field">
 <div class="glass"><canvas width="1485" height="1050" id="board" aria-label="防守地图，A 至 E 五处塔位"></canvas>
-<div id="flash"></div>
+<div id="flash"></div><div id="recenter" hidden>请拍全地图四个角标</div>
 <div id="loading" role="status"><strong id="loadText">正在准备河谷与守卫…</strong><button class="gold" id="reload" hidden>重新载入</button></div>
 <div class="hud"><span class="camp"><svg><use href="#heart"/></svg> <strong id="life">5 / 5</strong></span><span><svg><use href="#flag"/></svg><strong id="wave">第 1 / 3 波</strong></span></div>
 <div id="message" role="status" hidden></div></div>
 <i class="stud"></i><i class="stud"></i><i class="stud"></i><i class="stud"></i>
 </section>
 <section class="panel">
-<div class="heading"><svg><use href="#leaf"/></svg><h2 id="prep">部署防线</h2><span class="line"></span><button id="resetBuild" class="minor">清空</button></div>
+<div class="heading"><svg><use href="#leaf"/></svg><h2 id="prep">部署防线</h2><span class="line"></span><div id="viewMode"><button id="mode" aria-pressed="false" disabled><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z M3 7l9 5 9-5m-9 5v10"/></svg><span>纸上实景</span></button></div><button id="resetBuild" class="minor">清空</button></div>
 
 <div id="deck">
 <button class="unit" data-type="1"><canvas width="192" height="192"></canvas><span>风弩塔<small>快速点射</small></span><i>1</i></button>
@@ -237,7 +267,7 @@ main{width:min(100%,calc(141svh + 199px))}header{padding-bottom:6px}.running hea
 <div class="liveinfo"><b id="signal" role="status">正在启动…</b><button id="flip" class="minor"><svg><use href="#flipCam"/></svg>切换镜头</button></div></div>
 <div id="slots"></div>
 </div>
-<p id="tip"></p><div class="actions primary">
+<p id="tip"></p><div class="actions primary"><div id="battleMode"></div>
 <button class="camera" id="scan" disabled><svg><use href="#cam"/></svg><span>实时识别</span></button>
 <button class="gold" id="begin" disabled><svg><use href="#sword"/></svg><span>开始防守</span></button>
 </div>
@@ -253,6 +283,9 @@ main{width:min(100%,calc(141svh + 199px))}header{padding-bottom:6px}.running hea
 <button class="close" id="close" aria-label="关闭">×</button>
 <h2>守住河谷隘口</h2>
 <p>雾怪从左侧传送门出发。守完三波，城堡生命大于零就能获胜。普通雾怪扣 1 点，雾王扣 3 点。</p>
+<h3>纸上实景</h3>
+<p>点「纸上实景」，用后置镜头拍全四角，等塔牌上出现防御塔后点「开始防守」。镜头里的怪物会沿纸上的路往城堡移动。丢失定位时战斗会暂缓，重新拍全即可恢复。</p>
+<p>点「童话战场」可切回插画地图，保留同一局进度。两种视图都只使用一个镜头。</p>
 <h3>摄像头实时布阵</h3>
 <p>按原尺寸打印三页。挖开地图内框，粘好底板，裁下塔牌。用支架固定手机，正对纸面，四个黑色角标都要入镜。</p>
 <p>点「实时识别」并允许使用相机。五个位置独立识别，每个孔放一枚，五枚可以完全相同。换牌即时换塔，露出底板十字会拆塔。遮挡或移出画面会保留上次阵型。五孔锁定后，塔牌会自动变成地图上的防御塔。摄像头在小窗持续识别。</p>
@@ -488,6 +521,100 @@ if(typeof module!=='undefined')module.exports=Battle;
 
 
 ;
+// One accepted analysis result always travels with the exact camera pixels it describes.
+// All rendering uses 297 x 210 logical screen units. Detection only sees unmodified frames.
+class PaperView {
+  constructor(){
+    this.shot=document.createElement('canvas');
+    this.ctx=this.shot.getContext('2d',{alpha:false});
+    this.reset();
+  }
+  reset(){
+    this.pose=null;this.at=-Infinity;this.place=null;this.crop=null;
+    this.shot.width=this.shot.height=1;
+  }
+  capture(frame,result,now){
+    const w=frame.width,h=frame.height;
+    if(this.shot.width!==w||this.shot.height!==h){
+      this.reset();this.shot.width=w;this.shot.height=h;
+    }
+    this.ctx.drawImage(frame,0,0);
+    this.at=now;
+    this.pose=result?.q||null;
+    this.place=null;
+    if(!this.pose)return;
+    const f=project(this.pose);
+    if(!f)return;
+    // Fit the physical sheet, including margins, even with portrait video or oblique viewing.
+    const corners=[f(0,0),f(297,0),f(297,210),f(0,210)];
+    const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);
+    const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    const fit=.97*Math.min(297/(right-left),210/(bottom-top));
+    if(!Number.isFinite(fit)||fit<=0)return;
+    const cover=Math.max(297/w,210/h);
+    let scale=Math.min(cover*2,fit);
+    // Leave room for natural handheld motion. Only move the crop when the map approaches an edge.
+    if(this.crop&&Math.abs(this.crop.scale-scale)<scale*.055)scale=Math.min(this.crop.scale,fit/.97);
+    const bound=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const offset=(lo,hi,view,size,prev)=>{
+      const ideal=prev??(view-(hi+lo)*scale)/2;
+      const x=bound(ideal,-lo*scale,view-hi*scale);
+      return scale*size>=view?bound(x,view-scale*size,0):(view-scale*size)/2;
+    };
+    const dx=offset(left,right,297,w,this.crop?.dx),dy=offset(top,bottom,210,h,this.crop?.dy);
+    this.crop={dx,dy,scale};
+    const anchor=project(this.pose.map(([x,y])=>[x*scale+dx,y*scale+dy]));
+    if(anchor)this.place=anchor;
+  }
+  valid(now){return !!this.place&&now-this.at<520}
+  render(c,video,now,waiting){
+    const ok=this.valid(now);
+    const picture=ok?this.shot:video;
+    const w=ok?picture.width:video.videoWidth,h=ok?picture.height:video.videoHeight;
+    c.fillStyle='#34291c';c.fillRect(0,0,297,210);
+    if(!w||!h||(!ok&&video.readyState<2))return false;
+    const scale=ok?this.crop.scale:Math.min(297/w,210/h);
+    const dx=ok?this.crop.dx:(297-w*scale)/2,dy=ok?this.crop.dy:(210-h*scale)/2;
+    if(w*scale<296.99||h*scale<209.99){
+      // Soften the side margins without losing any camera pixels from the sheet.
+      const cover=Math.max(297/w,210/h);
+      c.globalAlpha=.27;
+      c.drawImage(picture,(297-w*cover)/2,(210-h*cover)/2,w*cover,h*cover);
+      c.globalAlpha=1;
+    }
+    c.drawImage(picture,dx,dy,w*scale,h*scale);
+    if(!ok||waiting){
+      c.save();c.lineWidth=1.8;c.strokeStyle='#ffea8b';
+      const mx=Math.min(12,w*scale*.1),my=Math.min(12,h*scale*.1);
+      for(const i of [-1,1])for(const j of [-1,1]){
+        const x=148.5+i*(Math.min(w*scale,297)/2-mx),y=105+j*(Math.min(h*scale,210)/2-my);
+        c.beginPath();c.moveTo(x-10*i,y);c.lineTo(x,y);c.lineTo(x,y-10*j);c.stroke();
+      }
+      c.restore();return false;
+    }
+    return true;
+  }
+  size(x,y){
+    // Use local projected distance for sprite size. Keep artwork upright as the board tilts.
+    const a=this.place(x-4,y),b=this.place(x+4,y),d=this.place(x,y-4),e=this.place(x,y+4);
+    return Math.max(.42,Math.min(1.38,(distance(a,b)+distance(d,e))/16));
+  }
+  base(c,x,y,type){
+    const rim=['#ffdc78','#b9f65f','#ffae4e','#6eeaff'][type];
+    const path=r=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([a,b])=>this.place(x+a,y+b));
+    c.save();c.lineJoin='round';
+    shape(c,path(16.2),type?'#1c362eef':'#18342582',rim,1);
+    if(type){
+      const center=this.place(x,y);
+      const g=c.createRadialGradient(...center,.1,...center,19*this.size(x,y));
+      g.addColorStop(0,rim);g.addColorStop(1,'#18332230');
+      shape(c,path(14.5),g,'#ffecc380',.45);
+    }
+    c.restore();
+  }
+}
+
+;
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('board'), ctx=canvas.getContext('2d');
 const labels='ABCDE', recommended=[3,2,0,1,0], buttons=[...document.querySelectorAll('.unit')];
@@ -518,6 +645,8 @@ function shape(c,p,f,s,d){
 // Rear camera sessions are only opened by the user. No network transmission of camera frames.
 const video=$('video'),buffer=document.createElement('canvas'),bc=buffer.getContext('2d',{willReadFrequently:true});
 let live=false,feed=null,worker=null,tracker=new BoardTracker(),sequence=0,busy=false,back=true,captureAt=0,first=true;
+const sheetView=new PaperView();
+let onPaper=false;
 let timer=0,streamReady=false,awaitingStart=0;
 function notice(text,duration=2200){
   clearTimeout(timer);$('message').textContent=text;$('message').hidden=!text;
@@ -544,6 +673,7 @@ function accept(result,serial){
   busy=false;
   const now=performance.now();
   if(now-captureAt>900)return;
+  if(onPaper&& (result||!sheetView.place||now-sheetView.at>210))sheetView.capture(buffer,result,now);
   const changed=tracker.push(result,now);
   if(changed.length){
     if(first){
@@ -562,14 +692,14 @@ function accept(result,serial){
   signal(now);
 }
 function stopFeed(){
-  ++sequence;
+  ++sequence;sheetView.reset();
   if(feed)for(const track of feed.getTracks())track.stop();
   feed=null;busy=false;streamReady=false;video.srcObject=null;
   if(worker)worker.terminate();worker=null;
   buffer.width=buffer.height=1;
 }
 function leave(){
-  stopFeed();live=false;selected=0;
+  stopFeed();live=false;onPaper=false;selected=0;
   update();
 }
 function failCamera(e){
@@ -611,7 +741,7 @@ function scanFrame(now){
   }
   awaitingStart=now;
   if(busy&&now-captureAt>1700){worker?.terminate();worker=null;busy=false}
-  if(busy||now-captureAt<(worker?100:160))return;
+  if(busy||now-captureAt<(worker?(onPaper?56:100):(onPaper?100:160)))return;
   const factor=Math.min(1,960/Math.max(video.videoWidth,video.videoHeight));
   const w=Math.round(video.videoWidth*factor),h=Math.round(video.videoHeight*factor);
   if(w!==buffer.width||h!==buffer.height){buffer.width=w;buffer.height=h;tracker.pose=null;tracker.votes.fill(0)}
@@ -624,6 +754,11 @@ function scanFrame(now){
     else accept(readPhoto(frame),sequence);
   }catch{busy=false;worker?.terminate();worker=null}
 }
+$('mode').onclick=()=>{
+  unlock();
+  onPaper=!onPaper;sheetView.reset();$('message').hidden=true;
+  if(!live){back=true;connect()}else update();
+};
 $('scan').onclick=()=>{unlock();if(live)leave();else connect()};
 $('flip').onclick=()=>{back=!back;connect()};
 $('monitor').onclick=()=>{if(video.paused)video.play().catch(()=>connect());};
@@ -701,7 +836,7 @@ function eventFX(type,p,q,k){
   }else if(type==='kill'){effects.push({p,q:p,k:0,age:0,dur:.32});beep(440,.08,.012)}
   else{beep(195,.3,.04,'sawtooth',70);$('flash').animate([{boxShadow:'inset 0 0 32px 9px #ff4d28'},{boxShadow:'inset 0 0 0 transparent'}],350)}
 }
-function monster(e){
+function monster(e,view){
   const c=ctx,b=e.boss,fox=wave===1&&!b;
   const [sx,sy]=e.pos;
   const turn=e.s<73||e.s>329||(e.s>=153&&e.s<=249);
@@ -710,7 +845,12 @@ function monster(e){
   const size=b?39:fox?23:24;
   const feet=sy+(turn?lane:0)+5;
   const centerX=sx+(turn?0:lane);
-  c.save();c.translate(centerX,feet);c.lineJoin='round';
+  c.save();
+  if(view){
+    const z=view.size(sx,sy);
+    c.translate(...view.place(centerX,sy+(turn?lane:0)));c.scale(z,z);c.translate(0,5);
+  }else c.translate(centerX,feet);
+  c.lineJoin='round';
   oval(c,0,0,size*.39,size*.12,'#1d0e3080');
   if(e.slow>0){
     oval(c,0,-.5,size*.43,size*.16,'#8beefb80','#b1ffff',1);
@@ -733,10 +873,14 @@ function draw(time){
   c.setTransform(1,0,0,1,0,0);
   c.globalAlpha=1;c.globalCompositeOperation='source-over';
   c.clearRect(0,0,canvas.width,canvas.height);
-  c.drawImage(map,0,0,canvas.width,canvas.height);
+  const view=live&&onPaper?sheetView:null;
+  if(!view)c.drawImage(map,0,0,canvas.width,canvas.height);
   c.setTransform(canvas.width/297,0,0,canvas.height/210,0,0);
   c.lineCap='round';c.lineJoin='round';
-  {
+  if(view){
+    if(!view.render(c,video,time,first))return;
+    for(let i=0;i<5;i++)view.base(c,...sites[i],build[i]);
+  }else{
     for(let i=0;i<33;i++){
       const u=i*11.654;
       oval(c,14+(i*73)%267+Math.sin(t+u)*3,10+(i*41)%188+Math.cos(t*.9+u)*3,.58,.58,'rgba(255,250,168,'+(.46+.39*Math.sin(t*1.7+u))+')');
@@ -752,7 +896,11 @@ function draw(time){
   }
   for(let i=0;i<5;i++){
     const [x,y]=sites[i],k=build[i],unseen=live&&first&&!battle;
-    c.save();c.translate(x,y);
+    c.save();
+    if(view){
+      const z=view.size(x,y);
+      c.translate(...view.place(x,y));c.scale(z,z);
+    }else c.translate(x,y);
     if(k&&!unseen){
       const a=Math.max(0,Math.min(1,(time-birth[i])/390));
       if(a<1)oval(c,0,6,6+a*17,3+a*7,null,'rgba(255,252,182,'+(1-a)+')',2.2);
@@ -762,21 +910,23 @@ function draw(time){
       oval(c,0,3,11,8,null,'#ffe7ac8c',.4);
       shape(c,[[-4,3],[4,3]],null,'#ffe6ad',1.5);shape(c,[[0,-1],[0,7]],null,'#ffe6ad',1.5);
     }
-    if(!battle){
+    if(!battle&&!view){
       oval(c,-15,-9,5.8,5.8,ink,'#ffdc8d',.6);
       c.font='bold 7.6px system-ui';c.textAlign='center';c.fillStyle=paper;c.fillText(labels[i],-15,-6.3);
     }
     c.restore()
   }
   if(battle){
-    for(const e of battle.creeps)monster(e);
+    for(const e of battle.creeps)monster(e,view);
   }else if(!(live&&first)){
     // A sentry in the portal previews the first enemy type of the upcoming wave.
-    sprite(c,wave===1?4:3,24,58+Math.sin(t*3)*1.2,19);
+    const [px,py]=view?view.place(24,58):[24,58];
+    sprite(c,wave===1?4:3,px,py+Math.sin(t*3)*1.2,19*(view?view.size(24,58):1));
   }
   for(let fx of effects){
     const {p,q,k}=fx,a=fx.age/fx.dur,clr=['#fff9bb','#ffed79','#ff7e34','#73deff'][k];
-    const start=[p[0],p[1]-8],end=q;
+    const start=view?view.place(...p):p.slice(),end=view?view.place(...q):q;
+    start[1]-=8*(view?view.size(...p):1);
     c.globalAlpha=Math.max(0,1-a*a);
     if(k){
       const u=Math.min(1,a*2.7),v=Math.max(0,u-(k===1?.38:.2));
@@ -787,7 +937,7 @@ function draw(time){
       oval(c,...tip,(k===1?1.35:2.5),(k===1?1.35:2.5),k===2?'#542718':paper,clr,.6)
     }
     if(k!==1&&(!k||a>.28)){
-      const r=(k===0?10:k===2?24:19 )*(k?(a-.28)/.72:a);
+      const r=(k===0?10:k===2?24:19 )*(k?(a-.28)/.72:a)*(view?view.size(...q):1);
       oval(c,...end,r,r,k===0?null:clr+'4f',clr,1);
       for(let j=0;j<7;j++)oval(c,end[0]+Math.sin(j*TAU/7)*r,end[1]+Math.cos(j*TAU/7)*r,1.16,1.16,'#fffbd0');
     }
@@ -808,10 +958,18 @@ function update(){
   const active=!!battle&&!battle.done,done=!!battle&&battle.done;
   document.body.classList.toggle('running',active);
   document.body.classList.toggle('ended',done);
+  document.body.classList.toggle('paperMode',onPaper);
+  const mode=$('mode');
+  const container=active?$('battleMode'):$('viewMode');
+  if(mode.parentElement!==container)container.append(mode);
+  mode.disabled=!ready;
+  mode.setAttribute('aria-pressed',String(onPaper));
+  mode.querySelector('span').textContent=onPaper?'童话战场':'纸上实景';
+  $('recenter').hidden=!onPaper||(!first&&sheetView.valid(performance.now()));
   if(ready)paintFoe();
   $('liveControls').hidden=!live;$('deck').hidden=live||done;
   $('resetBuild').hidden=live||done;
-  $('prep').textContent=live?'实体布阵':active?'调整阵型':'布置防线';
+  $('prep').textContent=onPaper?'纸上实景':live?'实体布阵':active?'调整阵型':'布置防线';
   $('prep').parentElement.hidden=done;
   $('tip').hidden=done;
   $('fight').hidden=!active;$('finish').hidden=!done;
@@ -826,7 +984,7 @@ function update(){
   document.body.classList.toggle('liveGame',live);
   $('scan').disabled=!ready;
   $('source').textContent='已部署 '+(live&&first?0:build.filter(Boolean).length)+' / 5 座塔';
-  $('tip').textContent=live?(first?'让地图的四个角标都进入镜头':'移动纸上塔牌，实时调整阵型'):selected?'已选'+towers[selected].name+' · 点同类塔可拆除':'点选塔牌，再轻点地图上的塔位';
+  $('tip').textContent=live?(first?'让地图的四个角标都进入镜头':onPaper?'保持四角入镜，移动塔牌即可换塔':'移动纸上塔牌，实时调整阵型'):selected?'已选'+towers[selected].name+' · 点同类塔可拆除':'点选塔牌，再轻点地图上的塔位';
   $('resetBuild').textContent=build.some(Boolean)?'清空':'推荐阵型';
   buttons.forEach((b,i)=>{
     b.querySelector('i').textContent='×'+build.filter(x=>x===i+1).length;
@@ -893,7 +1051,14 @@ let last=0;
 function frame(time){
   scanFrame(time);
   const dt=Math.min(.08,(time-last)/1000);last=time;
-  if(battle&&!battle.done&&!paused&&!$('modal').open){
+  const locating=onPaper&&(first||!sheetView.valid(time));
+  if(onPaper){
+    $('recenter').hidden=!locating;
+    const prompt=battle&&!battle.done?'战斗暂缓 · 请拍全四角':!streamReady?'等待相机开启':first&&sheetView.valid(time)?'正在确认五个塔位':'请拍全地图四个角标';
+    if(locating&&$('recenter').textContent!==prompt)$('recenter').textContent=prompt;
+    $('begin').disabled=locating||!ready||!build.some(Boolean);
+  }
+  if(battle&&!battle.done&&!paused&&!locating&&!$('modal').open){
     accumulator+=dt*speed;
     while(accumulator>=1/60&&!battle.done){
       battle.step(1/60,eventFX);accumulator-=1/60;spriteTime+=1/60;

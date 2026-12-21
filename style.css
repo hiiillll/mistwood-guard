@@ -99,7 +99,7 @@ dialog{width:min(460px,94vw);max-height:90svh;padding:0}
 .running .unit canvas{width:60px}
 .running .unit small,.running .unit i{display:none}
 .running #video{height:75px}
-@media(max-width:950px) and (orientation:portrait),(max-width:699px){
+@media(max-width:950px) and (orientation:portrait),(max-width:640px){
 body{padding-inline:10px}main{width:min(100%,610px)}header{gap:5px;padding:0 6px 10px}
 .badge{width:48px;height:55px}.brand{display:block;text-align:center}
 h1{font-size:clamp(29px,8.3vw,41px);letter-spacing:.07em}
@@ -138,7 +138,7 @@ footer{margin-top:15px}#video{height:85px}
 .panel{padding:11px 12px 15px}#region,footer{display:none}
 #slots span{font-size:.71rem}.heading h2{font-size:1.1rem}#tip{margin:7px 0}
 }
-@media(min-width:700px) and (orientation:landscape) and (max-height:630px){
+@media(min-width:641px) and (orientation:landscape) and (max-height:630px){
 body{padding-block:7px}main{width:min(100%,calc(141svh + 133px))}header{gap:6px;padding:0 5px 8px}
 .badge{height:38px;width:35px}h1{font-size:28px}#region{font-size:.78rem}.tools button{width:33px;height:33px;border-radius:10px}.tools svg{width:19px}
 .layout{grid-template-columns:minmax(0,1fr) 260px;gap:13px}.field{padding:5px;border-radius:19px}.glass{border-radius:11px}
@@ -149,7 +149,7 @@ body{padding-block:7px}main{width:min(100%,calc(141svh + 133px))}header{gap:6px;
 footer{display:none}#video,.running #video{height:65px}#signal{font-size:.8rem}#slots span{font-size:.69rem;padding:2px 0}#slots,#tracker{gap:4px;margin-top:6px}#tracker{gap:10px}
 .running .unit canvas{width:43px}.running .unit{font-size:.8rem}.running .primary{margin-top:8px}.running #scan{min-height:30px;font-size:.8rem}#fight{margin-top:6px}#foe{width:27px;height:27px}.progress{height:8px;margin:3px 0 7px}#retry{margin-top:7px}
 }
-@media(min-width:700px) and (orientation:landscape) and (max-height:360px){
+@media(min-width:641px) and (orientation:landscape) and (max-height:360px){
 main{width:min(100%,calc(141svh + 199px))}header{padding-bottom:6px}.running header{display:none}#tip{display:none}.primary{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.reveal #board{animation:none}}
@@ -158,3 +158,33 @@ main{width:min(100%,calc(141svh + 199px))}header{padding-bottom:6px}.running hea
 @media (orientation:portrait) and (max-height:745px){footer{display:none}}
 @media (orientation:portrait) and (max-height:700px){#video{height:72px}.running #video{height:65px}}
 @supports not (paint-order:stroke fill){h1{-webkit-text-stroke:0;text-shadow:0 2px #603316,0 -2px #603316,2px 0 #603316,-2px 0 #603316}}
+
+
+#mode{display:flex;min-height:33px;color:#fffde5;font-size:.84rem;background:linear-gradient(#388f80,#236252);border:1.5px solid #2f492a;border-radius:11px;box-shadow:inset 0 1px #98d9a5,0 2px 0 #293d27;text-shadow:0 1px #194638;gap:4px;padding:4px 9px;font-weight:800;white-space:nowrap}
+#mode svg{height:17px;width:17px}#mode[aria-pressed=true]{background:linear-gradient(#4d8acf,#2e6396);border-color:#2c4367}
+#viewMode{margin-right:6px}
+#battleMode:empty{display:none}
+#battleMode #mode{width:100%}
+#recenter{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#201d12dd;border:1px solid #edbe72;color:#fff5c2;font-size:.88rem;padding:6px 12px;border-radius:12px;pointer-events:none}
+.paperMode.scanning #board{filter:none}
+.paperMode.reveal #board{animation:none}
+.paperMode #monitor{border-color:#447456}
+.running #battleMode,.running #scan{flex:1}
+.running.liveGame .primary,.running:not(.liveGame) .primary{position:static;margin-top:9px}
+.running.liveGame #scan,.running:not(.liveGame) #scan{width:auto;min-height:33px;padding:4px;box-shadow:inset 0 1px #ffefb7,0 2px #5c341d;background:var(--wood);color:#fffbe2;text-shadow:0 1px #733916;border:1.5px solid #69351e}
+.running.liveGame #scan svg{display:inline}
+.running.liveGame .liveinfo{padding-top:0}
+.running.liveGame #video{height:55px}
+.running.liveGame #slots{margin-top:6px}
+.running .actions #mode{font-size:.85rem}
+@media(max-height:630px) and (orientation:landscape) and (min-width:641px){
+#mode{padding:4px 6px;min-height:28px;font-size:.76rem}#mode svg{width:14px;height:14px}#viewMode{margin-right:2px}.heading{gap:3px}.heading h2{font-size:1rem}
+.running .actions #mode,.running.liveGame #scan,.running:not(.liveGame) #scan{font-size:.78rem;min-height:31px}
+.running.liveGame #video{height:48px}
+}
+@media(max-width:350px){#mode{font-size:.75rem;padding:4px 6px}#mode svg,.heading>svg{display:none}}
+
+
+.paperMode .hud{left:13%;top:3%;font-size:clamp(10px,3vw,14px)}
+@media(orientation:landscape) and (max-height:630px){.paperMode .hud{font-size:11px}}
+@media(max-width:360px){.paperMode .hud span{padding-right:5px}}
