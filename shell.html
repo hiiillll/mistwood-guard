@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b211f"><title>雾林守卫 · 实时纸上塔防</title>
+<style>/*BUNDLE_CSS*/</style></head>
+<body class="loading">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="cam" viewBox="0 0 24 24"><path d="M3 6.5h4L9 3h6l2 3.5h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 10l5 5m0-5-5 5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+</svg>
+
+<main>
+<header><h1>雾林守卫</h1><div class="rule"></div><span id="region">河谷隘口</span>
+<div class="tools"><button id="audio" aria-label="关闭声音"><svg><use href="#sound"/></svg></button><button id="help" aria-label="玩法说明"><svg><use href="#book"/></svg></button></div>
+</header>
+<div class="layout">
+<section class="field">
+<canvas width="1485" height="1050" id="board" aria-label="防守地图，A 至 E 五处塔位"></canvas>
+<div id="flash"></div>
+<div id="loading" role="status"><strong id="loadText">正在准备河谷与守卫…</strong><button class="gold" id="reload" hidden>重新载入</button></div>
+<div class="hud"><span class="camp"><b>♥</b> <strong id="life">5 / 5</strong></span><span id="wave">第 1 / 3 波</span></div>
+<div id="message" hidden></div>
+</section>
+<section class="panel">
+<div class="heading"><h2 id="prep">部署防线</h2><button id="resetBuild" class="minor">清空</button></div>
+<p id="tip">选择塔种，再点地图建塔。同种可重复。</p>
+<div id="deck">
+<button class="unit" data-type="1"><canvas width="192" height="192"></canvas><span>风弩塔<small>快速点射</small></span><i>1</i></button>
+<button class="unit" data-type="2"><canvas width="192" height="192"></canvas><span>火炮塔<small>爆炸群伤</small></span><i>1</i></button>
+<button class="unit" data-type="3"><canvas width="192" height="192"></canvas><span>霜晶塔<small>范围减速</small></span><i>1</i></button>
+</div>
+<div id="liveControls" hidden>
+<div id="tracker"><div id="monitor"><video id="video" playsinline autoplay muted></video></div>
+<div class="liveinfo"><b id="signal" role="status">正在启动…</b><button id="flip" class="minor">切换镜头</button></div></div>
+<div id="slots"></div>
+</div>
+<div class="actions">
+<button class="camera" id="scan" disabled><svg><use href="#cam"/></svg><span>实时识别</span></button>
+<button class="gold" id="begin" disabled><svg><use href="#play"/></svg><span>开始防守</span></button>
+</div>
+<div id="fight" hidden><div class="heading"><strong id="waveTitle"></strong><span id="count"></span></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="actions"><button class="camera" id="speed">1× 速度</button><button class="gold" id="pause">暂停</button></div>
+<button class="minor" id="retry" hidden>重新挑战本波</button></div>
+<div id="finish" hidden><h2 id="outcome"></h2><p id="record"></p><button class="gold" id="reset">再守一次</button></div>
+</section></div>
+<footer><span id="source">触屏布阵　·　五个塔位可自由组合</span><a href="kit.pdf?v=2" target="_blank" rel="noopener">下载地图与塔牌</a></footer>
+</main>
+<dialog id="modal" aria-label="玩法说明"><div class="inner">
+<button class="close" id="close" aria-label="关闭">×</button>
+<h2>守住河谷隘口</h2>
+<p>雾怪从左侧传送门出发。守完三波，城堡生命大于零就能获胜。普通雾怪扣 1 点，雾王扣 3 点。</p>
+<h3>摄像头实时布阵</h3>
+<p>按原尺寸打印三页。挖开地图内框，粘好底板，裁下塔牌。用支架固定手机，横屏、正对纸面，四个黑色角标都要入镜。</p>
+<p>点「实时识别」并允许使用相机。五个位置独立识别，每个孔放一枚，五枚可以完全相同。换牌即时换塔，露出底板十字会拆塔。遮挡或移出画面会保留上次阵型。五孔锁定后，塔牌会自动变成地图上的防御塔。摄像头在小窗持续识别。</p>
+<p>画面只在本机处理。点「关闭镜头」保留阵型并停止摄像。若无法开启，请用 Safari 直接打开网页并允许相机权限。</p>
+<h3>触屏布阵</h3>
+<p>点下方塔种，再点任意塔位放置或替换。重复点击同类塔位即可拆除。开战后也可继续调整阵型。</p>
+<a href="kit.pdf?v=2" target="_blank" rel="noopener">下载五孔地图、底板和 15 枚塔牌</a>
+</div></dialog>
+<script>/*BUNDLE_JS*/</script>
+</body></html>
